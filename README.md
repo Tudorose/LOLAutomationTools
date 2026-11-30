@@ -189,7 +189,7 @@
 ## 快速开始
 
 ### 1. 准备宿主
-从[上游发布页](https://github.com/Seraph1ne/LOLAutomationTools/releases)下载 `LOLAutomationTools`（≥ 2.9.801）并解压到任意目录，下文记作 `<宿主目录>`。
+从[上游发布页](https://github.com/Seraph1ne/LOLAutomationTools/releases)下载 `LOLAutomationTools`（**2.9.801** 或 **2.9.840+**，v1.1 起双宿主兼容，详见 [voice-module/README.md → 宿主兼容性](voice-module/README.md#宿主兼容性)）并解压到任意目录，下文记作 `<宿主目录>`。
 本仓库**不分发**宿主程序。
 
 ### 2. 下载语音模型

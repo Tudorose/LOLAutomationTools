@@ -33,7 +33,7 @@
 ### 前置要求
 | 依赖 | 版本 / 说明 |
 |---|---|
-| LOLAutomationTools | ≥ 2.9.801，[上游发布页](https://github.com/Seraph1ne/LOLAutomationTools/releases)，解压到任意目录（下称 `<宿主目录>`）|
+| LOLAutomationTools | 2.9.801 或 2.9.840+（v1.1 起双宿主兼容，见[宿主兼容性](#宿主兼容性)），[上游发布页](https://github.com/Seraph1ne/LOLAutomationTools/releases)，解压到任意目录（下称 `<宿主目录>`）|
 | .NET Framework | 4.8（Windows 10 1903+ 自带）|
 | ASR 模型 | sherpa-onnx 格式，见[模型下载](#模型下载)，**本仓库不分发** |
 
@@ -106,6 +106,22 @@ VoiceModule 默认使用 `sense-voice-funasr-nano`（int8，约 254 MB）。从 
 
 ### `Extend/sensitive_words.txt`
 每行一个词，UTF-8。默认词库 25,307 条（含单字条目，较激进），不需要时关闭 `UseCensorWords` 即可。
+
+## 宿主兼容性
+
+上游作者于 11-29 发布了重构版宿主 **2.9.840.6595**（单文件、类型整体混淆改名）。本模块 **v1.1 起一份 DLL 同时兼容新旧宿主**：
+
+| 宿主版本 | VoiceModule 支持 |
+|---|---|
+| 2.9.801.3452（旧） | ✓（原有链路） |
+| 2.9.840.6595（新） | ✓（v1.1 新增：类型改名映射 + 开关样式修复） |
+
+新宿主把模块按名字反射的宿主类型整体改名（`LynSin.SimpleArgument` → `LynSin.AnnotationExplorer` 等）。v1.1 的兼容策略是**旧名优先、新名兜底**：旧宿主上走原类型，新宿主上自动落到新类型，无需区分安装包。
+
+### v1.1 修复项
+- **新宿主类型改名兼容**：拓展功能页锚点 / 热键行控件 / 配置发布器 / 泛型基类 / ProgramConfig 获取链全部适配（旧名优先 + 新名 fallback）
+- **语音开关样式修复**：新宿主上开关曾显示为带文字的默认 ToggleButton；现正确映射到 `LynSin.CombinedElementExplorer`，恢复宿主原生开关样式
+- **注入线程防护**：WatchLoop 增加 ThreadAbortException 防护与心跳日志
 
 ## 已知问题
 - 宿主在 **ChampSelect 阶段启动**时偶尔卡在"加载页面"——宿主自身问题，模块看门狗会自动重试；若持续卡住请重启宿主
