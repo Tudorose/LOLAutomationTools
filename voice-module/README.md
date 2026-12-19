@@ -123,6 +123,10 @@ VoiceModule 默认使用 `sense-voice-funasr-nano`（int8，约 254 MB）。从 
 - **语音开关样式修复**：新宿主上开关曾显示为带文字的默认 ToggleButton；现正确映射到 `LynSin.CombinedElementExplorer`，恢复宿主原生开关样式
 - **注入线程防护**：WatchLoop 增加 ThreadAbortException 防护与心跳日志
 
+### v1.2 修复项
+- **配置防覆盖守卫**：即时保存（LiveConfigSaver）在写回 `Config.JSON` 前新增退化判断——当内存中的 ProgramConfig 呈**未初始化默认对象**特征（`FontSize<=0`、`Location` 无 `Main`、`Shows` 为空）时，跳过写盘，保留磁盘真实配置。
+  此前若宿主在内存中拿到一个未从磁盘填充的默认 ProgramConfig，即时保存会把它落盘，把用户真实配置冲成出厂默认，并让宿主以 `FontSize=0` 启动时抛 `InvalidOperationException` 崩溃。v1.2 从源头阻断该写盘路径。
+
 ## 已知问题
 - 宿主在 **ChampSelect 阶段启动**时偶尔卡在"加载页面"——宿主自身问题，模块看门狗会自动重试；若持续卡住请重启宿主
 - 聊天框注入依赖临时解除 IME 关联；若游戏输入法配置特殊可能失效，查看 `<宿主目录>\VoiceModule.log` 中 `[send]` 行定位
